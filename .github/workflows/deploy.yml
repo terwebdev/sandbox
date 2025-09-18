@@ -1,0 +1,24 @@
+name: Deploy to DirectAdmin
+
+on:
+  push:
+    branches:
+      - main   # หรือเปลี่ยนเป็น production ตามที่ต้องการ
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Checkout code
+      - uses: actions/checkout@v3
+
+      # 2. Deploy via FTP
+      - name: Upload via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.0
+        with:
+          server: ftp.mydomain.com
+          username: ${{ custom }}
+          password: ${{ customasia2025 }}
+          server-dir: /domains/sandbox.custom-asia.com/public_html
+          local-dir: ./   # โฟลเดอร์ที่จะอัป
